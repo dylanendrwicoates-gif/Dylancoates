@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora Científica</title>
+
+<style>
+
+body{
+font-family:Arial, sans-serif;
+margin:0;
+background:#f5f6fa;
+text-align:center;
+}
+
+/* MENÚ */
+nav{
+background:#2c3e50;
+padding:15px;
+text-align:left;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-right:20px;
+font-weight:bold;
+}
+
+nav a:hover{
+color:#f1c40f;
+}
+
+/* CONTENEDOR */
+.calculadora{
+background:white;
+padding:20px;
+margin:50px auto;
+width:320px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* PANTALLA */
+#pantalla{
+width:100%;
+padding:15px;
+font-size:20px;
+margin-bottom:10px;
+border:1px solid #ccc;
+border-radius:5px;
+text-align:right;
+}
+
+/* BOTONES */
+.botones{
+display:grid;
+grid-template-columns:repeat(4, 1fr);
+gap:10px;
+}
+
+button{
+padding:15px;
+font-size:16px;
+border:none;
+background:#2c3e50;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#f1c40f;
+color:#2c3e50;
+}
+
+/* ESPECIALES */
+.operador{
+background:#f1c40f;
+color:#2c3e50;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- MENÚ -->
+<nav>
+<a href="Inicio.html">Inicio</a>
+<a href="calculador.html">Cálculos</a>
+</nav>
+
+<!-- CALCULADORA -->
+<div class="calculadora">
+
+<input type="text" id="pantalla" disabled>
+
+<div class="botones">
+
+<button onclick="agregar('7')">7</button>
+<button onclick="agregar('8')">8</button>
+<button onclick="agregar('9')">9</button>
+<button class="operador" onclick="agregar('/')">÷</button>
+
+<button onclick="agregar('4')">4</button>
+<button onclick="agregar('5')">5</button>
+<button onclick="agregar('6')">6</button>
+<button class="operador" onclick="agregar('*')">×</button>
+
+<button onclick="agregar('1')">1</button>
+<button onclick="agregar('2')">2</button>
+<button onclick="agregar('3')">3</button>
+<button class="operador" onclick="agregar('-')">−</button>
+
+<button onclick="agregar('0')">0</button>
+<button onclick="agregar('.')">.</button>
+<button onclick="calcular()">=</button>
+<button class="operador" onclick="agregar('+')">+</button>
+
+<button onclick="limpiar()">C</button>
+<button onclick="borrar()">←</button>
+<button onclick="agregar('Math.sqrt(')">√</button>
+<button onclick="agregar('**2')">x²</button>
+
+<button onclick="agregar('Math.sin(')">sin</button>
+<button onclick="agregar('Math.cos(')">cos</button>
+<button onclick="agregar('Math.tan(')">tan</button>
+<button onclick="agregar(')')">)</button>
+
+</div>
+
+</div>
+
+<script>
+
+let pantalla = document.getElementById("pantalla");
+
+function agregar(valor){
+pantalla.value += valor;
+}
+
+function limpiar(){
+pantalla.value = "";
+}
+
+function borrar(){
+pantalla.value = pantalla.value.slice(0, -1);
+}
+
+function calcular(){
+try{
+pantalla.value = eval(pantalla.value);
+}catch{
+pantalla.value = "Error";
+}
+}
+
+</script>
+
+</body>
+</html>
